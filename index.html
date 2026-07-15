@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>胡闹厨房 (Overcooked Web)</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        
+        <!-- UI Overlay -->
+        <div id="ui-layer">
+            <div id="top-bar">
+                <div class="score-board">
+                    <span class="label">⭐ 得分</span>
+                    <span id="score">0</span>
+                </div>
+                
+                <!-- Help Button -->
+                <button id="help-btn">ℹ️ 怎么做菜？</button>
+
+                <div class="timer-board">
+                    <span class="label">⏰ 时间</span>
+                    <span id="timer">3:00</span>
+                </div>
+            </div>
+            
+            <div id="orders-container">
+                <!-- 订单将在这里动态生成 -->
+            </div>
+
+            <!-- Tutorial Guide Panel -->
+            <div id="tutorial-panel" class="hidden">
+                <button id="close-help-btn">❌</button>
+                <h3>📖 菜谱与指南</h3>
+                
+                <div class="guide-item">
+                    <strong>1. 菜谱 (必须用盘子装配 🍽️)</strong><br>
+                    🥗 <strong>沙拉</strong> = 碎番茄 🥫 + 碎生菜 🥗<br>
+                    🍔 <strong>汉堡</strong> = 熟肉饼 🧆 + 碎生菜 🥗
+                </div>
+                
+                <div class="guide-item">
+                    <strong>2. 食材加工厂</strong><br>
+                    🔪 <strong>案板切碎 (长按空格/回车)</strong><br>
+                    生番茄 🍅 ➡️ 碎番茄 🥫<br>
+                    生菜 🥬 ➡️ 碎生菜 🥗<br>
+                    生肉 🥩 ➡️ 生肉饼 🍘<br>
+                </div>
+                
+                <div class="guide-item">
+                    <strong>3. 灶台煎烤 (自动)</strong><br>
+                    生肉饼 🍘 ➡️ 熟肉饼 🧆 <span style="font-size:12px;color:#e74c3c;">(熟了快拿走，否则变焦炭 ⬛)</span>
+                </div>
+            </div>
+
+            <div id="game-over-screen" class="hidden">
+                <h1>时间到！</h1>
+                <p>最终得分: <span id="final-score">0</span></p>
+                <button id="restart-btn">重新开始</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        document.getElementById('help-btn').addEventListener('click', () => {
+            document.getElementById('tutorial-panel').classList.remove('hidden');
+        });
+        document.getElementById('close-help-btn').addEventListener('click', () => {
+            document.getElementById('tutorial-panel').classList.add('hidden');
+        });
+    </script>
+    <script src="js/Input.js"></script>
+    <script src="js/Items.js"></script>
+    <script src="js/Orders.js"></script>
+    <script src="js/Player.js"></script>
+    <script src="js/Stations.js"></script>
+    <script src="js/Game.js"></script>
+</body>
+</html>
